@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wind over Grass</title>
+  <style>
+    body {
+      max-width: 700px;
+      margin: 60px auto;
+      padding: 0 20px;
+      background: white;
+      color: #222;
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: normal;
+    }
+
+    h2 {
+      margin-top: 40px;
+      font-size: 18px;
+    }
+
+    img {
+      width: 100%;
+      margin-top: 40px;
+    }
+
+    a {
+      color: #222;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Wind over Grass</h1>
+
+  <h2>What I was trying to emulate</h2>
+  <p>I wanted to capture the feeling of wind moving across a meadow. I didn't aim for exact realism, but I wanted to convey the way grass looks and moves as wind moves across it. I tried to get the motion right and exaggerated the parts that make the force readable. My sketch has the wind rolling across the field as visible waves, and the grass bends further than it really would. I kept the colors soft and slightly stylized to make the scene feel calm, which makes the moving grass and arrows stand out. I also chose to go with a side view because bending grass would be more clear from the side. It also lets me give the wind's x components the ability to push things sideways and the y press the grass down or lift it.</p>
+
+  <h2>Visual and motion shortcuts</h2>
+  <p>The most useful shortcut was treating each blade of grass as a spring rather than simulating a real stem. Each blade has an angle, and the wind decides that angle. The blade's stiffness pulls it back toward upright. Drawing each blade as one bezier() curve instead of many made it look like it bends naturally for very little code. A second shortcut was using vector overlays (compass, flow field, blade forces and seed trails) were a shortcut for understanding. They made the invisible force visible, which helped me while debugging and helps a viewer see why things move.</p>
+
+  <h2>Learning outcomes</h2>
+  <p>This project helped me understand vectors as something physical as opposed to numbers. I learned to build a vector from an angle and strength and to read it back with heading() and mag() so I could draw it as an arrow. Splitting the wind into x and y components showed me how a force can affect objects in different ways. I also learned how Perlin noise produces smooth, natural-looking randomness, and how to connect sliders, checkboxes and buttons to a sketch's parameters with p5's DOM functions.</p>
+
+  <img src="sketch.png" alt="Wind over Grass p5.js sketch: a meadow with grass bending in the wind, flow-field arrows, blade force arrows and floating seeds">
+
+  <!-- TODO: replace # with your p5.js Web Editor link -->
+  <p><a href="#">View the sketch</a></p>
+
+</body>
+</html>
