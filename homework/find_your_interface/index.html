@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Air Steering</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <p class="label">Assignment: Find Your Interface</p>
+    <h1>Air Steering</h1>
+    <p>A driving experience controlled by your body. There's no controller and no wheel, just a webcam and your hands held up at 10 and 2.</p>
+    <p class="label">Emily Jennett · p5.js + ml5.js · December 2026</p>
+  </header>
+
+  <section>
+    <h2>My chosen idea, and why</h2>
+    <p>Hold your hands as if gripping a steering wheel and drive down a minimal, stylized road. Tilt your hands to steer and use your hands to speed up and slow down. A webcam watches your body, and that's the only input.</p>
+    <p>The assignment asked for an experience controlled by real-world things that aren't connected to the computer. I chose the most familiar physical interface I know, the steering wheel, and took it away. The only thing left is the gesture.</p>
+    <ul>
+      <li><b>Automotive:</b> I've designed car experiences for the Porsche Owner Experience and Jeep Gladiator projects. Driving is a gesture almost everyone already knows.</li>
+      <li><b>AR/VR:</b> steering an invisible wheel is a small version of a bigger question: how do you design controls you can't touch?</li>
+      <li><b>Luxury:</b> I wanted it to feel like a premium in-car display, not an arcade game.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Finding out how</h2>
+    <p>I used <b>ml5.js bodyPose</b>, which runs Google's MoveNet model in the browser. Every frame, it returns 17 points on the body. Each point has an x, a y and a confidence score from 0 to 1.</p>
+    <p>My starting point was the Coding Train's BodyPose example, which draws circles on the detected body parts.</p>
+    <figure>
+      <img src="images/coding-train.jpg" alt="Coding Train bodyPose example tracking my face and shoulders">
+      <figcaption>The Coding Train bodyPose example tracking me in the p5.js editor.</figcaption>
+    </figure>
+    <h3>Mapping the body to the car</h3>
+    <ul>
+      <li><b>Steering:</b> the angle of the line between my wrists.</li>
+      <li><b>Gas &amp; brake:</b> first planned as shoulder width. Now it's the distance between my wrists: wider is gas, narrower is brake.</li>
+      <li><b>Calibration:</b> the sketch records my normal hand width at the start.</li>
+      <li><b>Safety:</b> if both hands aren't visible, the car slows down and shows "HANDS ON WHEEL."</li>
+    </ul>
+    <h3>How it flows</h3>
+    <p>Webcam → ml5 bodyPose → wrist points → angle + distance → car physics → road + cockpit</p>
+  </section>
+
+  <section>
+    <h2>Sketches &amp; iterations</h2>
+    <h3>Sketches</h3>
+    <p>The first sketch sets the view from inside the car. The second works out the gestures for accelerating and turning.</p>
+    <figure>
+      <img src="images/view-sketch.jpg" alt="Pencil sketch of the driver's view through the windshield">
+      <figcaption>View: the driver's perspective.</figcaption>
+    </figure>
+    <figure>
+      <img src="images/gesture-sketch.jpg" alt="Pencil storyboard of acceleration and turning gestures">
+      <figcaption>Acceleration and turn gestures.</figcaption>
+    </figure>
+
+    <h3>Rendered iteration 1: dusk</h3>
+    <p>The first working render, driven with the keyboard while I built the road.</p>
+    <figure>
+      <img src="images/iteration-1.jpg" alt="Dusk driving scene with cockpit and HUD">
+    </figure>
+
+    <h3>Rendered iteration 2: night</h3>
+    <p>A night palette of deep blues with a thin band of pink and orange at the horizon, plus a moon and stars.</p>
+    <figure>
+      <img src="images/iteration-2.jpg" alt="Night driving scene with HANDS ON WHEEL warning">
+    </figure>
+
+    <h3>Implementation</h3>
+    <p>Running in the p5.js editor with my webcam. The screen on the dashboard shows the points the model is tracking.</p>
+    <figure>
+      <img src="images/implementation.jpg" alt="p5.js editor with the sketch running and my webcam in the dashboard">
+    </figure>
+  </section>
+
+  <section>
+    <h2>Challenges</h2>
+    <h3>1. My shoulder width didn't change when I leaned forward</h3>
+    <p>Leaning from the hips barely moves the shoulders toward the camera, and the shoulder points jitter, so the car rarely moved. The sketch also recorded my "neutral" position while the text told me to sit forward, so my lean was saved as normal.</p>
+    <h3>2. Switching to hand width made speed harder to control</h3>
+    <p>Using the distance between my wrists responds more reliably, but my hands drift while I steer, and the gap between gas, coasting and braking is small.</p>
+    <h3>3. A reserved p5.js name</h3>
+    <p>The console warned that "curve" is a built-in p5 function. I renamed my variable to "roadCurve."</p>
+    <h3>Questions I'm exploring next</h3>
+    <ul>
+      <li>How can I use body tracking in a way that gives more control over the car's turning and speed?</li>
+      <li>How can I gamify this, or make it closer to a real driving experience?</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>The prototype, as it is now</h2>
+    <p>Allow camera access, sit back with your hands up at 10 and 2, and wait for the bar to fill. Tilt your hands to steer, spread them to accelerate and bring them together to brake. Keys: arrows to drive, D for debug, C to recalibrate, R to reset.</p>
+    <iframe src="sketch/index.html" title="Air Steering prototype" allow="camera"></iframe>
+    <p><a href="sketch/sketch.js">View sketch.js</a></p>
+  </section>
+
+  <footer>
+    <p class="label">Air Steering by Emily Jennett</p>
+  </footer>
+
+</body>
+</html>
