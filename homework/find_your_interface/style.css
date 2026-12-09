@@ -60,9 +60,10 @@ figcaption {
   margin-top: 8px;
 }
 
-iframe {
-  width: 100%;
-  aspect-ratio: 16 / 9;
+#sketch canvas {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
   border: 1px solid #333;
   border-radius: 8px;
 }

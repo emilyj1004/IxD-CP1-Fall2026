@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Air Steering</title>
   <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.10.0/p5.min.js"></script>
+  <script src="https://unpkg.com/ml5@1/dist/ml5.min.js"></script>
+  <script src="sketch.js"></script>
 </head>
 <body>
 
@@ -95,8 +98,8 @@
   <section>
     <h2>The prototype, as it is now</h2>
     <p>Allow camera access, sit back with your hands up at 10 and 2, and wait for the bar to fill. Tilt your hands to steer, spread them to accelerate and bring them together to brake. Keys: arrows to drive, D for debug, C to recalibrate, R to reset.</p>
-    <iframe src="sketch/index.html" title="Air Steering prototype" allow="camera"></iframe>
-    <p><a href="sketch/sketch.js">View sketch.js</a></p>
+    <div id="sketch"></div>
+    <p><a href="sketch.js">View sketch.js</a></p>
   </section>
 
   <footer>
