@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wind over Grass</title>
+
+  <script src="libraries/p5.min.js"></script>
+  <script src="sketch.js"></script>
+
   <style>
     body {
       max-width: 700px;
@@ -26,19 +30,70 @@
       font-size: 18px;
     }
 
-    img {
-      width: 100%;
+    a {
+      color: #222;
+    }
+
+    /* Sketch area */
+    #sketch-holder {
       margin-top: 40px;
     }
 
-    a {
-      color: #222;
+    #sketch-holder canvas {
+      display: block;
+      width: 100%;
+      border-radius: 6px;
+    }
+
+    #panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 24px;
+      margin-top: 16px;
+      padding: 16px 20px;
+      background: #f4f4f1;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    #panel h2 {
+      grid-column: 1 / -1;
+      margin: 12px 0 0;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #666;
+    }
+
+    #panel p {
+      margin: 6px 0 0;
+    }
+
+    #panel input[type="range"] {
+      width: 100%;
+    }
+
+    #panel button {
+      margin-top: 12px;
+      padding: 8px 12px;
+      font: inherit;
+      border: 1px solid #222;
+      border-radius: 4px;
+      background: white;
+      cursor: pointer;
+    }
+
+    #panel button:hover {
+      background: #222;
+      color: white;
     }
   </style>
 </head>
 <body>
 
   <h1>Wind over Grass</h1>
+
+  <div id="sketch-holder"></div>
 
   <h2>What I was trying to emulate</h2>
   <p>I wanted to capture the feeling of wind moving across a meadow. I didn't aim for exact realism, but I wanted to convey the way grass looks and moves as wind moves across it. I tried to get the motion right and exaggerated the parts that make the force readable. My sketch has the wind rolling across the field as visible waves, and the grass bends further than it really would. I kept the colors soft and slightly stylized to make the scene feel calm, which makes the moving grass and arrows stand out. I also chose to go with a side view because bending grass would be more clear from the side. It also lets me give the wind's x components the ability to push things sideways and the y press the grass down or lift it.</p>
@@ -48,11 +103,6 @@
 
   <h2>Learning outcomes</h2>
   <p>This project helped me understand vectors as something physical as opposed to numbers. I learned to build a vector from an angle and strength and to read it back with heading() and mag() so I could draw it as an arrow. Splitting the wind into x and y components showed me how a force can affect objects in different ways. I also learned how Perlin noise produces smooth, natural-looking randomness, and how to connect sliders, checkboxes and buttons to a sketch's parameters with p5's DOM functions.</p>
-
-  <img src="sketch.png" alt="Wind over Grass p5.js sketch: a meadow with grass bending in the wind, flow-field arrows, blade force arrows and floating seeds">
-
-  <!-- TODO: replace # with your p5.js Web Editor link -->
-  <p><a href="https://editor.p5js.org/emilyj/sketches/your-sketch-id">View the sketch</a></p>
 
 </body>
 </html>
