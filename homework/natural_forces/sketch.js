@@ -14,8 +14,17 @@ let directionLabel, strengthLabel, gustinessLabel, stiffnessLabel;
 let compassBox, fieldBox, forcesBox, trailsBox;
 
 
+function sketchWidth() {
+  return document.getElementById("sketch-holder").clientWidth;
+}
+
+function sketchHeight() {
+  return round(min(sketchWidth() * 0.62, windowHeight * 0.6));
+}
+
 function setup() {
-  createCanvas(windowWidth, windowHeight);
+  let canvas = createCanvas(sketchWidth(), sketchHeight());
+  canvas.parent("sketch-holder");
   baseWind = createVector(0, 0);
   makeUI();
   makeMeadow();
@@ -347,8 +356,7 @@ function drawBladeForces() {
 function makeUI() {
   let panel = createDiv();
   panel.id("panel");
-
-  createElement("h1", "Wind over Grass").parent(panel);
+  panel.parent("sketch-holder");
 
   createElement("h2", "Wind").parent(panel);
   directionLabel = createP("").parent(panel);
@@ -397,6 +405,6 @@ function resetSketch() {
 }
 
 function windowResized() {
-  resizeCanvas(windowWidth, windowHeight);
+  resizeCanvas(sketchWidth(), sketchHeight());
   makeMeadow();
 }
