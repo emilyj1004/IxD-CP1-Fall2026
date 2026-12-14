@@ -13,9 +13,9 @@
       color: #1f1f1f;
       line-height: 1.5;
     }
-    main { max-width: 860px; margin: 0 auto; padding: 56px 24px 80px; }
+    main { max-width: 680px; margin: 0 auto; padding: 56px 24px 80px; }
     h1 { font-size: 2rem; margin: 0 0 4px; }
-    .subtitle { color: #666; margin: 0 0 40px; }
+    .subtitle { color: #666; margin: 0 0 8px; }
     h2 {
       font-size: 0.85rem;
       text-transform: uppercase;
@@ -23,11 +23,12 @@
       color: #888;
       margin: 40px 0 12px;
     }
-    ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;
-         grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+    ol { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
     a.card {
-      display: block;
-      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 16px 20px;
       background: #fff;
       border: 1px solid #e3e1dc;
       border-radius: 10px;
@@ -35,34 +36,110 @@
       color: inherit;
       transition: border-color 0.15s, transform 0.15s;
     }
-    a.card:hover { border-color: #1f1f1f; transform: translateY(-2px); }
-    .title { font-weight: 600; display: block; }
-    .folder { font-size: 0.8rem; color: #888; }
+    a.card:hover { border-color: #1f1f1f; transform: translateX(3px); }
+    .num { font-variant-numeric: tabular-nums; color: #aaa; font-weight: 600; min-width: 1.6em; }
+    .info { flex: 1; display: flex; flex-direction: column; }
+    .title { font-weight: 600; }
+    .meta { font-size: 0.8rem; color: #888; }
+    .date { font-size: 0.85rem; color: #888; white-space: nowrap; }
   </style>
 </head>
 <body>
   <main>
     <h1>Interaction Design – CP1</h1>
-    <p class="subtitle">Fall 2026 · Coursework by Emily</p>
+    <p class="subtitle">Fall 2026 · Coursework by Emily · Listed in order of completion</p>
 
     <h2>Homework</h2>
-    <ul>
-      <li><a class="card" href="homework/buttons/"><span class="title">Buttons</span><span class="folder">homework/buttons</span></a></li>
-      <li><a class="card" href="homework/pattern_rhythm_movement/"><span class="title">Pattern, Rhythm, and Movement</span><span class="folder">homework/pattern_rhythm_movement</span></a></li>
-      <li><a class="card" href="homework/time_and_oscillation/"><span class="title">Time and Oscillation</span><span class="folder">homework/time_and_oscillation</span></a></li>
-      <li><a class="card" href="homework/natural_forces/"><span class="title">Wind over Grass (Natural Forces)</span><span class="folder">homework/natural_forces</span></a></li>
-      <li><a class="card" href="homework/find_your_interface/"><span class="title">Air Steering (Find Your Interface)</span><span class="folder">homework/find_your_interface</span></a></li>
-      <li><a class="card" href="homework/blender_page/"><span class="title">Blender Process Documentation</span><span class="folder">homework/blender_page</span></a></li>
-      <li><a class="card" href="homework/blender_dashboard/"><span class="title">Blender Dashboard</span><span class="folder">homework/blender_dashboard</span></a></li>
-    </ul>
+    <ol>
+      <li>
+        <a class="card" href="homework/buttons/">
+          <span class="num">01</span>
+          <span class="info"><span class="title">Buttons</span></span>
+          <span class="date">Oct 6</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="homework/blender_page/">
+          <span class="num">02</span>
+          <span class="info"><span class="title">Blender Process Documentation</span></span>
+          <span class="date">Oct 13</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="homework/blender_dashboard/">
+          <span class="num">03</span>
+          <span class="info"><span class="title">Blender Dashboard</span></span>
+          <span class="date">Oct 18</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="homework/time_and_oscillation/">
+          <span class="num">04</span>
+          <span class="info"><span class="title">Time and Oscillation</span></span>
+          <span class="date">Nov 17</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="homework/pattern_rhythm_movement/">
+          <span class="num">05</span>
+          <span class="info"><span class="title">Pattern, Rhythm, and Movement</span></span>
+          <span class="date">Nov 17</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="homework/natural_forces/">
+          <span class="num">06</span>
+          <span class="info"><span class="title">Wind over Grass (Natural Forces)</span></span>
+          <span class="date">Nov 29</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="homework/find_your_interface/">
+          <span class="num">07</span>
+          <span class="info"><span class="title">Air Steering (Find Your Interface)</span></span>
+          <span class="date">Dec 8</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="homework/Low-poly_model_blender/">
+          <span class="num">08</span>
+          <span class="info"><span class="title">Lo-Poly Learning in Blender</span></span>
+          <span class="date">Dec 14</span>
+        </a>
+      </li>
+    </ol>
 
     <h2>In-Class Work</h2>
-    <ul>
-      <li><a class="card" href="inclass/week2/"><span class="title">Week 2 – Intro to CSS and Responsive Design</span><span class="folder">inclass/week2</span></a></li>
-      <li><a class="card" href="inclass/week3/inclass/"><span class="title">Week 3 – Intro to JavaScript</span><span class="folder">inclass/week3/inclass</span></a></li>
-      <li><a class="card" href="inclass/week8/rotation-and-oscillation/"><span class="title">Week 8 – Rotation and Oscillation</span><span class="folder">inclass/week8/rotation-and-oscillation</span></a></li>
-      <li><a class="card" href="inclass/week%2011/interactive-system-UI/"><span class="title">Week 11 – Pond Ecosystem</span><span class="folder">inclass/week 11/interactive-system-UI</span></a></li>
-    </ul>
+    <ol>
+      <li>
+        <a class="card" href="inclass/week2/">
+          <span class="num">01</span>
+          <span class="info"><span class="title">Intro to CSS and Responsive Design</span><span class="meta">Week 2</span></span>
+          <span class="date">Sep 22</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="inclass/week3/inclass/">
+          <span class="num">02</span>
+          <span class="info"><span class="title">Intro to JavaScript</span><span class="meta">Week 3</span></span>
+          <span class="date">Sep 29</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="inclass/week8/rotation-and-oscillation/">
+          <span class="num">03</span>
+          <span class="info"><span class="title">Rotation and Oscillation</span><span class="meta">Week 8</span></span>
+          <span class="date">Nov 17</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="inclass/week%2011/interactive-system-UI/">
+          <span class="num">04</span>
+          <span class="info"><span class="title">Pond Ecosystem</span><span class="meta">Week 11</span></span>
+          <span class="date">Nov 24</span>
+        </a>
+      </li>
+    </ol>
   </main>
 </body>
 </html>
