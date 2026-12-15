@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Race Car Steering Simulation</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.10.0/p5.min.js"></script>
+  <script src="https://unpkg.com/ml5@1/dist/ml5.min.js"></script>
+  <script src="sketch.js"></script>
+</head>
+<body>
+
+  <header class="hero">
+    <p class="label">Emily Jennett</p>
+    <h1>Race Car Steering Simulation</h1>
+    <p class="subtitle">Project: Refine Your Interface</p>
+  </header>
+  <div class="kerb"></div>
+
+  <main>
+
+    <section>
+      <p class="label"><span>01</span> Ideation</p>
+      <h2>Ideation</h2>
+      <p>I wanted to pursue a driving experience because of my interest in cars, and in the gesture controls used in AR and VR. I sketched out what I believed would be an intuitive way to control a car without touching anything: tilt your hands left and right to steer, lean forward to speed up and lean back to slow down.</p>
+      <p>The concept began as a straight road, with my hands controlling the steering and my shoulder width tracking whether I was leaning forward or back.</p>
+      <div class="pair">
+        <figure>
+          <img src="images/view-sketch.jpg" alt="Sketch of the driver's view through the windshield">
+          <figcaption>The driver's view.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/gesture-sketch.jpg" alt="Sketch of the acceleration and turning gestures">
+          <figcaption>Acceleration and turning gestures.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <p class="label"><span>02</span> Concept</p>
+      <h2>Concept</h2>
+      <p>To make the gestures work, I learned how body tracking works in p5.js with the ml5.js library. <b>BodyPose</b> scans the webcam and finds points on the body, like the wrists, shoulders, eyes and ears. <b>HandPose</b> goes further and tracks each hand in detail, down to the fingertips. I used the angle between my wrists to turn the steering wheel, and built a cockpit view based on my sketch.</p>
+      <figure>
+        <img src="images/iteration-1.jpg" alt="First rendered iteration of the driving scene">
+        <figcaption>First rendered iteration.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <p class="label"><span>03</span> Testing</p>
+      <h2>Testing</h2>
+      <p>Testing my first iteration showed one big issue: the speed wasn't changing. Tracking my shoulder width wasn't reliable enough, because leaning forward barely changes how wide your shoulders look to the camera.</p>
+      <p>I needed to pivot. My first idea was to track the distance between my hands instead: spreading them apart would speed up the car, and bringing them together would slow it down. But because my hands were also steering, this made the experience very confusing and hard to control.</p>
+      <figure>
+        <img src="images/implementation.jpg" alt="Testing the sketch with my webcam in the p5.js editor">
+        <figcaption>Testing with my webcam in the p5.js editor.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/iteration-2.jpg" alt="Second iteration of the driving scene">
+        <figcaption>Second iteration.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <p class="label"><span>04</span> Challenges &amp; Feedback</p>
+      <h2>Challenges &amp; Feedback</h2>
+      <p>During class, I received feedback to add a gauge so the speed could be adjusted in sections, like the gears in a real car. The gears could be controlled with a pinch gesture, similar to the paddle shifters behind a steering wheel: pinch your right hand to shift up and your left hand to shift down.</p>
+      <p>To make this work, I needed to use HandPose instead of only BodyPose, since there were more things to track, such as the fingertips.</p>
+      <figure>
+        <img src="images/challenges&amp;feedback.jpg" alt="Challenges and feedback">
+      </figure>
+    </section>
+
+    <section>
+      <p class="label"><span>05</span> Refining</p>
+      <h2>Refining</h2>
+      <p>Once the pinch gestures worked, I refined the gas and brake. Instead of shoulder width, I tracked the distance between my eyes and between my ears, which is essentially the size of my face. When you lean forward, your head moves much more than your shoulders, so this was far more reliable and made the speed much easier to control. Lean in to accelerate, lean back to brake, and pinch to change gears.</p>
+      <figure>
+        <img src="images/gesture_update.jpg" alt="Updated gesture controls">
+      </figure>
+    </section>
+
+    <section>
+      <p class="label"><span>06</span> Final</p>
+      <h2>Final</h2>
+      <p>Once all the controls made sense and were easy to use, I found that the game was no longer interesting, since it was just driving on a straight road. So I changed the setting to a 30-second racetrack with turns to follow, a countdown, a timer and a finish line.</p>
+      <figure>
+        <img src="images/gamify.jpg" alt="The racetrack version of the game">
+      </figure>
+      <p>Here is my final concept.</p>
+
+      <div id="sketch"></div>
+
+      <ul class="controls">
+        <li><b>Steer</b> Tilt your hands like a wheel</li>
+        <li><b>Gas</b> Lean in</li>
+        <li><b>Brake</b> Lean back</li>
+        <li><b>Shift up</b> Pinch your right hand</li>
+        <li><b>Shift down</b> Pinch your left hand</li>
+      </ul>
+      <p class="note">Allow camera access, sit back with your hands up at 10 and 2, and wait for the countdown.</p>
+    </section>
+
+  </main>
+
+  <div class="checkered"></div>
+  <footer>
+    <p class="label">Race Car Steering Simulation · Emily Jennett</p>
+  </footer>
+
+</body>
+</html>
