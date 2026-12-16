@@ -3,18 +3,49 @@ header{
 }
 
 main{
-    width: 960px;
+    max-width: 960px;
     margin: 0px auto;
+    display: flex;
+    flex-direction: column;
 }
 
 p{
     color: rebeccaPurple;
-    font-family: Arial, sans-serif;     
+    font-family: Arial, sans-serif;
 }
 
+img{
+    width: 100%;
+    height: auto;
+}
+
+/* Tablet */
 @media (min-width: 744px){
     main{
-        columns: 2;
+        flex-direction: row;
+        gap: 24px;
         color: red;
+    }
+
+    p, img{
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+/* Desktop */
+@media (min-width: 1024px){
+    main{
+        max-width: none;
+        flex-direction: column;
+    }
+
+    p, img{
+        flex: none;
+    }
+
+    img{
+        height: 100vh;
+        object-fit: cover;
     }
 }
